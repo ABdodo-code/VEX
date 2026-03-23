@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visionary Egypt - رؤية مصر</title>
+    <link rel="icon" type="image/png" href="Athr.png">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;600;700;800;900&family=Tajawal:wght@300;400;500;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-layer">
+        <div class="bg-gradient"></div>
+        <div class="bg-grid"></div>
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+        </div>
+    </div>
+    <div class="particles-container" id="particlesContainer"></div>
+
+    <!-- Navbar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="goTo('home')">
+    <div class="logo-icon">
+        <img src="Athr.PNG" alt="Logo" class="custom-logo">
+    </div>
+    <span class="logo-text">Visionary Egypt</span>
+</div>
+
+            <div class="nav-links" id="navLinks">
+                <span class="nav-link active" onclick="goTo('home')"><span>الرئيسية</span></span>
+                <span class="nav-link" onclick="goTo('projects')"><span>المشروعات</span></span>
+                <span class="nav-link" onclick="goTo('map')"><span>الخريطة</span></span>
+                <span class="nav-link" onclick="goTo('future')"><span>المستقبلية</span></span>
+                <span class="nav-link" onclick="goTo('ai')"><span>AI</span></span>
+            </div>
+
+            <button class="mobile-toggle" id="mobileToggle">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Home -->
+    <div id="page-home" class="page active">
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+                    <span>رؤية مصر نحو المستقبل</span>
+                </div>
+                <h1 class="hero-title">
+                    <span class="line-1">مصر صاحبة الرؤية</span><br>
+                    <span class="line-2">تشكيل المستقبل من خلال الابتكار</span>
+                </h1>
+                <p class="hero-subtitle">
+                    استكشف رحلة مصر نحو المستقبل من خلال مشاريع وطنية رائدة، ومدن ذكية، ورؤية مدفوعة بالابتكار والاستدامة
+                </p>
+                <div class="hero-actions">
+                    <button class="btn btn-primary" onclick="goTo('projects')">
+                        استكشف المشروعات
+                        <svg viewBox="0 0 24 24"><path d="M5 12h14m-7-7l7 7-7 7"/></svg>
+                    </button>
+                    <button class="btn btn-secondary" onclick="goTo('ai')">اسأل الذكاء الاصطناعي</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Projects -->
+    <div id="page-projects" class="page">
+        <section class="projects-section">
+            <div class="section-header">
+                <h2 class="section-title">المشروعات القومية</h2>
+                <p class="section-subtitle">اكتشف المشروعات التنموية الطموحة</p>
+            </div>
+
+            <div class="projects-filter">
+                <button class="filter-btn active" data-filter="all">الكل</button>
+                <button class="filter-btn" data-filter="cities">مدن جديدة</button>
+                <button class="filter-btn" data-filter="energy">طاقة</button>
+                <button class="filter-btn" data-filter="transport">نقل</button>
+                <button class="filter-btn" data-filter="industrial">صناعي</button>
+                <button class="filter-btn" data-filter="tourism">سياحي</button>
+            </div>
+
+            <div class="projects-grid" id="projectsGrid"></div>
+        </section>
+    </div>
+
+    <!-- Map -->
+    <div id="page-map" class="page">
+        <section class="map-section">
+            <div class="section-header">
+                <h2 class="section-title">الخريطة التفاعلية</h2>
+                <p class="section-subtitle">اضغط على المحافظة لاستكشاف المشروعات</p>
+            </div>
+
+            <div class="map-wrapper">
+                <div class="map-sidebar">
+                    <h3 class="map-sidebar-title">المحافظات</h3>
+                    <div class="governorates-list" id="governoratesList"></div>
+                </div>
+
+                <div class="map-content" id="mapContent">
+                    <div class="map-empty" id="mapEmpty">
+                        <svg viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+                        <p>اختر محافظة من القائمة</p>
+                    </div>
+                    <div class="hidden" id="mapDetails">
+                        <div class="map-content-header">
+                            <div class="map-content-icon">
+                                <svg viewBox="0 0 24 24"><path d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/></svg>
+                            </div>
+                            <div>
+                                <h3 class="map-content-title" id="detailsTitle"></h3>
+                                <p class="map-content-subtitle" id="detailsSubtitle"></p>
+                            </div>
+                        </div>
+                        <div class="map-projects-grid" id="detailsProjects"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Future Projects -->
+    <div id="page-future" class="page">
+        <section class="future-section">
+            <div class="section-header">
+                <h2 class="section-title">المشروعات المستقبلية</h2>
+                <p class="section-subtitle">رؤية استراتيجية لمستقبل مصر</p>
+            </div>
+
+            <div class="future-container">
+                <div class="future-intro">
+                    <h3>🏗️ رؤية لمستقبل مصر: 5 مشاريع استراتيجية خارج الصندوق</h3>
+                    <p>تنتقل مصر الآن من مرحلة بناء البنية التحتية الأساسية إلى مرحلة "القيمة المضافة" والتكنولوجيا المتقدمة.</p>
+                </div>
+
+                <div class="future-grid" id="futureGrid"></div>
+
+                <div class="future-conclusion">
+                    <div class="future-conclusion-icon">💡</div>
+                    <p>هذه المشاريع ليست مجرد أحلام، بل هي مسارات واقعية تعتمد على الموارد المهدرة.</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- AI -->
+    <div id="page-ai" class="page">
+        <section class="ai-section">
+            <div class="section-header">
+                <h2 class="section-title">مساعد الذكاء الاصطناعي</h2>
+                <p class="section-subtitle">اسأل عن أي مشروع</p>
+            </div>
+
+            <div class="ai-container">
+                <div class="ai-input-wrapper">
+                    <div class="ai-icon-box">
+                        <svg viewBox="0 0 24 24"><path d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    </div>
+                    <input type="text" class="ai-input" id="aiInput" placeholder="مثال: العاصمة الإدارية، بنبان...">
+                    <button class="ai-send-btn" id="aiSendBtn">
+                        <svg viewBox="0 0 24 24"><path d="M5 12h14m-7-7l7 7-7 7"/></svg>
+                    </button>
+                </div>
+
+                <div class="ai-suggestions">
+                    <span>اقتراحات:</span>
+                    <button class="suggestion-btn" data-query="العاصمة الإدارية">العاصمة</button>
+                    <button class="suggestion-btn" data-query="بنبان">بنبان</button>
+                    <button class="suggestion-btn" data-query="القطار السريع">القطار</button>
+                </div>
+
+                <div class="ai-result hidden" id="aiResult"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p class="footer-text">Visionary Egypt - نبني مصر الغد اليوم</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
